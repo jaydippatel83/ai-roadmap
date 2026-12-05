@@ -7,25 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a personal study plan to work through for 12 weeks
-   IDEA a pharmacy-style course label: one box, clear dose per week, ticked as taken
+/* VOICE everyday: a personal study plan worked through over 12+ weeks
+   IDEA a pharmacy-style course label: one box, a clear dose per week, ticked as taken
    PICTURE 12-week strip, each week a cell that fills as its tasks are ticked, "you are here" marker
    COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
    TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
-   LAYOUT title across top, strip full width beneath, then phase cards in one column, extras in two */
+   LAYOUT title across top, strip full width beneath, sticky section links, then phases in one column */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#e6f2ec);--mute:light-dark(#4b5551,#9fb4aa);--em:light-dark(#00a86b,#19c486);--emd:light-dark(#00804f,#5fe0ad);--pink:light-dark(#ffd6e0,#3b1f28);--card:light-dark(#fff,#0a1f16);--line:light-dark(#d9e3de,#1d3a2d);--soft:light-dark(#eaf7f1,#0c2a1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,34px)}
 h3{font-size:20px}
+h4{font-size:17px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 a{color:var(--emd)}
+code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 input,button{font:inherit}
 :focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.lead{max-width:68ch;color:var(--mute);margin:10px 0 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -49,11 +52,11 @@ input,button{font:inherit}
   <div class="meta">
    <div>
     <h1>AI Engineer Roadmap</h1>
-    <p>12 weeks from MERN developer to AI full-stack engineer. LLM APIs, then RAG, agents and MCP, evaluation, and shipping. 10 to 15 focused hours a week, and every phase ends in something you can deploy and demo.</p>
+    <p>From MERN developer to AI full-stack engineer in 12 weeks, plus a setup week and a job-hunt phase. Each topic below has what to learn, step-by-step practice, and where to learn it. Plan on 10 to 15 focused hours a week.</p>
    </div>
    <div class="ctl">
-    <div class="big" id="pct">0%<small id="pctl">0 of 0 tasks done</small></div>
-    <label for="start">Start date<input type="date" id="start"></label>
+    <div class="big" id="pct">0%<small id="pctl">0 of 0 done</small></div>
+    <label for="start">Week 1 starts<input type="date" id="start"></label>
     <button id="reset" type="button">Clear ticks</button>
    </div>
   </div>
@@ -65,7 +68,7 @@ input,button{font:inherit}
 .phases,.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
 .ph{grid-column:span 2;color:#fff;font-weight:600;font-size:14px;line-height:1.2;padding:0 2px 8px;border-bottom:3px solid rgba(255,255,255,.6)}
 .weeks{margin-top:10px}
-.wk{position:relative;height:150px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;color:#fff;text-decoration:none;display:block}
+.wk{position:relative;height:140px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;color:#fff;text-decoration:none;display:block}
 .wk .fill{position:absolute;inset:auto 0 0 0;background:var(--pink);transition:height .5s ease}
 .wk .n{position:relative;display:block;padding:8px 8px 0;font-size:28px;font-weight:800;line-height:1}
 .wk .d{position:relative;display:block;padding:2px 8px;font-size:13px;white-space:nowrap}
@@ -73,27 +76,74 @@ input,button{font:inherit}
 .wk.now{outline:3px solid #111;outline-offset:-3px}
 .wk.now::after{content:"You are here";position:absolute;bottom:8px;left:8px;right:8px;font-size:13px;font-weight:700;color:#111;background:#fff;border-radius:4px;padding:2px 6px;text-align:center}
 .legend{margin-top:12px;color:#fff;font-size:14px}
-@media(max-width:700px){.phases{display:none}.weeks{grid-template-columns:repeat(6,minmax(0,1fr))}.wk{height:110px}.wk .n{font-size:22px}.wk.now::after{content:"Now"}}
+@media(max-width:700px){.phases{display:none}.weeks{grid-template-columns:repeat(6,minmax(0,1fr))}.wk{height:100px}.wk .n{font-size:22px}.wk.now::after{content:"Now"}}
 </style>
 <section class="band strip" aria-label="12-week progress">
  <div class="wrap">
   <div class="phases" id="phs"></div>
   <div class="weeks" id="wks"></div>
-  <div class="legend">Each week fills pink as you tick off its phase's tasks. Tap a week to jump to its plan.</div>
+  <div class="legend">Each week fills pink as you tick its phase's steps. Tap a week to jump to its plan.</div>
  </div>
 </section>
 
 <style>
-.pl{display:grid;gap:22px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+ <a href="#how">How to start</a><a href="#p0">Week 0 setup</a><a href="#p1">1 · LLM basics</a><a href="#p2">2 · RAG</a><a href="#p3">3 · Prod RAG</a><a href="#p4">4 · Agents & MCP</a><a href="#p5">5 · Evals</a><a href="#p6">6 · Ship</a><a href="#p7">Job hunt</a><a href="#rhythm">Weekly rhythm</a><a href="#library">Library</a>
+</div></nav>
+
+<style>
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.steps li{counter-increment:s;border:2px solid var(--ink);border-radius:10px;padding:16px 16px 16px 64px;position:relative;background:var(--card)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;font-size:34px;font-weight:800;line-height:1;color:var(--emd)}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <h2 id="how-h">How to get started</h2>
+  <p class="lead">You already know MERN and have built basic agents, so this skips web basics and goes straight into LLM application engineering. The order is: LLM APIs, then RAG, then agents and MCP, then evaluation, then deployment. Don't move to a capability until you can build and demo the previous one.</p>
+  <ol class="steps">
+   <li><b>Pick your start date</b><span>Set it at the top of the page so the strip shows which week you're in. A Monday works best.</span></li>
+   <li><b>Do Week 0 setup</b><span>Spend about 6 to 8 hours setting up keys, tools, the database, tracing, and one hour of LLM background.</span></li>
+   <li><b>Block time in your calendar</b><span>Plan 10 to 15 hours a week, for example 1.5 hours on weekdays and 4 hours at the weekend.</span></li>
+   <li><b>Work topic by topic</b><span>For each topic: skim its resources, do the practical steps in order, and tick each one off.</span></li>
+   <li><b>Meet the "done when" list</b><span>Start a new phase only once every box in the current phase's list is ticked.</span></li>
+   <li><b>Post weekly</b><span>Write a short LinkedIn or GitHub update on what you built and what broke. This becomes your public portfolio trail.</span></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.pl{display:grid;gap:26px}
 .pc{border:2px solid var(--ink);border-radius:10px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);overflow:hidden;background:var(--card)}
-.pc aside{background:var(--soft);padding:20px;border-right:2px solid var(--ink)}
-.pc aside .w{font-size:38px;font-weight:800;line-height:1;color:var(--emd)}
-.pc aside .bar{height:10px;border-radius:5px;background:var(--line);margin:14px 0 6px;overflow:hidden}
-.pc aside .bar i{display:block;height:100%;background:var(--em);transition:width .4s}
-.pc aside small{color:var(--mute);font-size:14px}
-.pc .body{padding:20px 22px;display:grid;gap:16px}
-.pc .why{margin:6px 0 0;color:var(--mute)}
+.pc>aside{background:var(--soft);padding:20px;border-right:2px solid var(--ink)}
+.pc>aside .w{font-size:34px;font-weight:800;line-height:1;color:var(--emd)}
+.pc>aside .bar{height:10px;border-radius:5px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.pc>aside .bar i{display:block;height:100%;background:var(--em);transition:width .4s}
+.pc>aside small{color:var(--mute);font-size:14px;display:block}
+.pc .body{padding:20px 22px;display:grid;gap:18px}
+.why{margin:6px 0 0;color:var(--mute);max-width:72ch}
 .lbl{font-size:14px;font-weight:700;margin:0 0 6px}
+.w3{font-size:14px;color:var(--emd);font-weight:600;margin-top:6px}
+.wp{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.wp li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;font-size:15px}
+.wp b{white-space:nowrap}
+.tp{border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tp+.tp{margin-top:8px}
+.tp summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:44px;list-style:none}
+.tp summary::-webkit-details-marker{display:none}
+.tp summary::before{content:"+";font-weight:800;color:var(--emd);width:14px;flex:none}
+.tp[open] summary::before{content:"–"}
+.tp summary h4{flex:1 1 220px}
+.tp summary small{color:var(--mute);font-size:14px;white-space:nowrap}
+.tb{padding:0 16px 16px 38px;display:grid;gap:14px}
+.tb p{margin:0;max-width:72ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}
 .ck{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -101,15 +151,18 @@ input,button{font:inherit}
 .ck label:hover{background:var(--soft)}
 .ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--em);flex:none}
 .ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.ck .k{font-weight:700;color:var(--emd);margin-right:4px}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.res em{font-style:normal;font-size:13px;border-radius:4px;padding:0 6px;background:var(--pink);color:light-dark(#111,#ffe8ee);white-space:nowrap}
 .dv{background:var(--pink);color:light-dark(#111,#ffe8ee);border-radius:8px;padding:12px 14px}
 .dv b{display:block;font-size:14px}
-.w3{font-size:14px;color:var(--emd);font-weight:600}
-@media(max-width:700px){.pc{grid-template-columns:1fr}.pc aside{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(max-width:760px){.pc{grid-template-columns:1fr}.pc>aside{border-right:0;border-bottom:2px solid var(--ink)}.tb{padding-left:16px}}
 </style>
 <section class="band" aria-labelledby="plan-h">
  <div class="wrap">
-  <h2 id="plan-h">The plan, phase by phase</h2>
-  <p style="max-width:66ch;color:var(--mute)">Learn one capability only after you can build and demo it. Build UI and APIs in Next.js and Node, and reach for Python only where it is genuinely needed. Add evaluation from week one: a feature without measured quality is still a demo.</p>
+  <h2 id="plan-h">The full plan, topic by topic</h2>
+  <p class="lead">Build UIs and APIs in Next.js and Node, and use Python only where a tool needs it. Add evaluation from week one, because a feature without measured quality is still only a demo. Open each topic to see its key ideas, practical steps and resources.</p>
   <div class="pl" id="pl"></div>
  </div>
 </section>
@@ -122,7 +175,7 @@ input,button{font:inherit}
 .sched li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .sched li:first-child{border-top:0}
 .sched b{font-size:17px}
-.proj{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.proj{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .proj li{border-left:6px solid var(--em);padding:4px 0 4px 14px}
 .proj b{display:block}
 .proj small{color:var(--mute);font-size:14px}
@@ -132,26 +185,27 @@ input,button{font:inherit}
 @media(max-width:800px){.two{grid-template-columns:1fr}}
 @media(max-width:420px){.sched li{grid-template-columns:1fr;gap:0}}
 </style>
-<section class="band green" aria-label="How to work">
+<section class="band green" id="rhythm" aria-label="How to work">
  <div class="wrap two">
   <div class="box">
    <h3>Your weekly rhythm</h3>
    <ul class="sched">
-    <li><b>Mon–Tue</b><span>Learn the concept and build a minimal proof of concept.</span></li>
+    <li><b>Mon–Tue</b><span>Learn the concept from the topic's resources and build a minimal proof of concept.</span></li>
     <li><b>Wed–Thu</b><span>Integrate it into a real app and handle the edge cases.</span></li>
-    <li><b>Friday</b><span>Add tests, evaluation, observability and security.</span></li>
-    <li><b>Weekend</b><span>Deploy, document, and record a short demo.</span></li>
+    <li><b>Friday</b><span>Add tests, evaluation, tracing and security checks.</span></li>
+    <li><b>Weekend</b><span>Deploy, write the README section, and record a 2-minute demo.</span></li>
     <li><b>Every week</b><span>Post a short LinkedIn or GitHub update on what you built and what failed.</span></li>
    </ul>
-   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Got extra time? Extend the current project rather than adding disconnected tutorials.</p>
+   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Got extra time? Extend the current project rather than starting disconnected tutorials. Stuck for more than 2 hours? Cut the scope, ship the smaller version, and note the gap.</p>
   </div>
   <div class="box">
    <h3>Portfolio theme: AI agents for Web3</h3>
    <ol class="proj">
-    <li><b>RAG assistant for blockchain docs</b>Answers from protocol docs, audits, whitepapers and transaction guides, with citations.<br><small>Built in weeks 3–6</small></li>
-    <li><b>On-chain research agent</b>Fetches wallet, token, contract or transaction data and writes a structured risk and summary report.<br><small>Built in weeks 7–8</small></li>
-    <li><b>AI-powered portfolio dashboard</b>Portfolio data plus market context, with an LLM explanation of changes and risks.<br><small>Stretch project after week 12</small></li>
+    <li><b>RAG assistant for blockchain docs</b>Answers from protocol docs, audits, whitepapers and transaction guides, with citations.<br><small>Built in weeks 3–6, evaluated in weeks 9–10</small></li>
+    <li><b>On-chain research agent</b>Fetches wallet, token, contract or transaction data and writes a structured risk and summary report. Proposes actions but never signs them.<br><small>Built in weeks 7–8, evaluated in weeks 9–10</small></li>
+    <li><b>AI-powered portfolio dashboard</b>Portfolio data plus market context, with an LLM explanation of changes and risks.<br><small>Stretch project in the job-hunt phase</small></li>
    </ol>
+   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Together these show the full stack: React and Next.js UI, Node APIs, database design, RAG, agents, MCP tools, evaluation and deployment.</p>
   </div>
  </div>
 </section>
@@ -161,7 +215,7 @@ input,button{font:inherit}
   <div class="box">
    <h3>Ready to apply when you can say…</h3>
    <ul class="ck" id="ready"></ul>
-   <p style="margin:12px 0 0;color:var(--mute);font-size:15px">That profile beats one that only lists "prompt engineering" or "used the ChatGPT API".</p>
+   <p style="margin:12px 0 0;color:var(--mute);font-size:15px">That profile is far stronger than one that only lists "prompt engineering" or "used the ChatGPT API".</p>
   </div>
   <div class="box">
    <h3>Postpone until the core is shipped</h3>
@@ -172,8 +226,20 @@ input,button{font:inherit}
     <li>Complex multi-agent frameworks</li>
     <li>Kubernetes, unless a target role asks for it</li>
    </ul>
-   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Most applied AI roles weigh LLM integration, RAG, agent design, evaluation and reliable deployment above research-level ML depth.</p>
+   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Most applied AI roles weigh LLM integration, RAG, agent design, evaluation and reliable deployment above research-level ML depth. Come back to fine-tuning once you have an eval suite that can prove it helped.</p>
   </div>
+ </div>
+</section>
+
+<style>
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.lib h3{font-size:17px;margin-bottom:8px}
+</style>
+<section class="band green" id="library" aria-labelledby="lib-h">
+ <div class="wrap">
+  <h2 id="lib-h">Resource library</h2>
+  <p class="lead">These are the references you'll keep returning to. Topic-specific links are inside each phase above. All resources are free unless marked as paid.</p>
+  <div class="lib" id="lib"></div>
  </div>
 </section>
 
@@ -183,7 +249,7 @@ footer ul{margin:6px 0 0;padding-left:18px}
 </style>
 <footer class="band">
  <div class="wrap">
-  <b style="color:var(--ink)">Sources cited in your plan</b>
+  <b style="color:var(--ink)">Roadmaps this plan is based on</b>
   <ul>
    <li><a href="https://dataskew.io/roadmaps/ai-engineering/">dataskew.io: AI engineering roadmap</a></li>
    <li><a href="https://aijobprep.app/ai-engineer-skills">aijobprep.app: AI engineer skills</a></li>
@@ -191,40 +257,240 @@ footer ul{margin:6px 0 0;padding-left:18px}
    <li><a href="https://app.learnxops.com/career-roadmaps/llm-application-engineer">learnxops: LLM application engineer roadmap</a></li>
    <li><a href="https://www.kdnuggets.com/how-to-become-an-ai-engineer-in-2026-a-self-study-roadmap">KDnuggets: How to become an AI engineer in 2026</a></li>
   </ul>
-  <p style="margin:10px 0 0">Ticks and start date are saved in this browser only.</p>
+  <p style="margin:10px 0 0">Ticks and your start date are saved in this browser only. Links point to official docs and long-standing guides, but some may move over time.</p>
  </div>
 </footer>
 
 <script>
 {
+const D='doc',C='course',V='video',B='book',G='guide';
 const P=[
- {id:'p1',w:'1–2',t:'LLM application basics',why:'Make an LLM useful inside a real product.',
-  learn:['LLM APIs','Tokens','Streaming','Structured JSON output','Prompt design','Tool / function calling','Cost and latency','Prompt versioning'],
-  tasks:['Call an LLM API with streaming responses in Next.js','Return reliable JSON with structured outputs or schema validation (e.g. Zod)','Implement tool calling for one or two safe actions','Track token usage, latency and cost per request','Version prompts so you can test changes without breaking behaviour','Save conversations to the database'],
-  dv:'A Next.js AI feature with streaming and saved conversations, e.g. a support-ticket summariser returning JSON with category, urgency, draft reply and confidence.'},
- {id:'p2',w:'3–4',t:'RAG fundamentals',why:'RAG is your first major specialty: it grounds the LLM in private or current data.',
-  learn:['Embeddings','Chunking','Vector search','Metadata filters','pgvector / Pinecone / ChromaDB','Citations','Retrieval evaluation'],
-  tasks:['Build ingestion: PDF, URL and text extraction, cleaning, chunking, metadata','Store embeddings in a vector store','Implement vector search with metadata filters','Answer only from retrieved sources and return citations','Write a first set of questions with expected sources to check retrieval'],
-  dv:'A document Q&A assistant that answers only from uploaded sources and cites them.',w3:'Start Project 1: RAG assistant for blockchain docs'},
- {id:'p3',w:'5–6',t:'Production RAG',why:'Turn the prototype into something a team could rely on.',
-  learn:['Hybrid search','Reranking','Permissions','Ingestion pipeline','Caching','Rate limits','Prompt-injection defences'],
-  tasks:['Add hybrid keyword-plus-vector search','Add a reranking step','Make search permission-aware','Refuse to answer when retrieval confidence is low','Add caching and rate limits','Defend against prompt injection in retrieved content','Build an admin upload flow','Produce a retrieval and answer-quality evaluation report'],
-  dv:'A private knowledge assistant for a team or product docs with document upload, citations, permission-aware search and an evaluation report.',w3:'Finish Project 1'},
- {id:'p4',w:'7–8',t:'Agents and MCP',why:'Skip multi-agent systems at first. Build one reliable agent that picks tools, uses them safely, recovers from errors and stops when unsure.',
-  learn:['Agent loops','Tool schemas','MCP','Memory','Retries and timeouts','Error handling','Human approval','LangGraph or a light custom orchestrator'],
-  tasks:['Define tools with clear input and output schemas','Expose tools and data sources to the agent through MCP','Add memory and planning','Add retries, timeouts and error recovery','Add approval gates before risky actions','Decide where a deterministic workflow beats an autonomous agent'],
-  dv:'A blockchain operations agent that fetches wallet or contract data, explains findings, searches docs, and proposes a transaction but never executes without your approval.',w3:'Project 2: On-chain research agent'},
- {id:'p5',w:'9–10',t:'Evaluation and reliability',why:'The highest-leverage differentiator when moving into AI engineering.',
-  learn:['Golden datasets','Retrieval metrics','Answer grading','LLM-as-judge','Regression tests','Tracing','Monitoring'],
-  tasks:['Create 30–100 test cases covering retrieval, answers, tool selection and agent behaviour','Measure hit rate, citation correctness, factual accuracy, refusals, latency and cost','Run automated regression checks before changing prompts, models or retrieval settings','Trace every retrieval, tool call and model response','Run the suite locally and in CI'],
-  dv:'An eval harness and dashboard that shows quality trends over time and catches regressions when a prompt or model changes.'},
- {id:'p6',w:'11–12',t:'Deployment and portfolio',why:'Turn the strongest projects into production-style applications.',
-  learn:['Docker','CI/CD','Cloud deployment','Observability','Cost tracking','Security','README and architecture diagram'],
-  tasks:['Deploy frontend, API, database, vector store and background jobs','Add auth, rate limiting, secrets management, logging, tracing and error alerts','Monitor usage, latency, failure rate, token spend and retrieval quality','Set up custom domains for both projects','Write case studies: problem, architecture, trade-offs, eval results, live demo','Record demo videos and draw architecture diagrams'],
-  dv:'Two live portfolio projects with public repos, architecture diagrams, demo videos and measured evaluation results.'}
+{id:'p0',w:'0',t:'Setup and foundations',strip:false,why:'Spend one week preparing your tools, accounts and mental model so that week 1 is all building.',
+ plan:[['Day 1–2','Accounts, keys, spending limits, local tools'],['Day 3–4','Postgres with pgvector, repo skeleton, tracing'],['Day 5–7','One hour of LLM background, then a first API call']],
+ topics:[
+ {n:'Accounts, API keys and spending limits',s:'Get access to two model providers and make it impossible to overspend.',
+  k:['Provider consoles','API keys','Usage limits','.env files','Free tiers'],
+  st:['Create API accounts with OpenAI and Anthropic, plus Google AI Studio for its free tier','Set a monthly spending cap and a usage alert at 50% in every console','Store keys in .env.local, add .env* to .gitignore, and commit a .env.example file without values','Make one test call from the terminal with curl to confirm each key works'],
+  r:[['OpenAI platform docs','https://platform.openai.com/docs',D],['Anthropic docs','https://docs.anthropic.com',D],['Google AI Studio','https://aistudio.google.com',D]]},
+ {n:'Local toolchain',s:'Install the stack you will use for the next 12 weeks.',
+  k:['Node 20+','pnpm','Python 3.11+','uv','Docker','VS Code or Cursor'],
+  st:['Install Node 20 or later and pnpm','Install Python 3.11 or later with uv, so Python tools never clash with each other','Install Docker Desktop and run hello-world','Install the Python and ESLint extensions in your editor, and a REST client such as Bruno or Thunder Client'],
+  r:[['uv documentation','https://docs.astral.sh/uv/',D],['Docker get started','https://docs.docker.com/get-started/',D],['pnpm','https://pnpm.io',D]]},
+ {n:'Database and repo skeleton',s:'Use one Postgres for app data and vectors, so you learn RAG without juggling extra services.',
+  k:['pgvector','Docker Compose','Monorepo','Next.js App Router','Drizzle or Prisma'],
+  st:['Run Postgres with pgvector using Docker Compose (image pgvector/pgvector:pg16) and run CREATE EXTENSION vector','Create a GitHub repo with apps/web (Next.js), packages/core (shared LLM code) and evals/','Add an ORM (Drizzle or Prisma) with a users table and a messages table','Add a GitHub Actions workflow that runs lint and type-checks on every push'],
+  r:[['pgvector on GitHub','https://github.com/pgvector/pgvector',D],['Next.js docs','https://nextjs.org/docs',D],['Drizzle ORM','https://orm.drizzle.team',D]]},
+ {n:'Tracing from day one',s:'Being able to see every prompt, response, token count and latency makes debugging easy.',
+  k:['Traces','Spans','Token usage','Latency','Self-host vs cloud'],
+  st:['Create a free Langfuse Cloud project, or self-host it with Docker','Add the SDK to packages/core and confirm that one test call appears as a trace','Decide on a naming scheme for traces, such as feature.step, and write it in the README'],
+  r:[['Langfuse docs','https://langfuse.com/docs',D],['OpenTelemetry concepts','https://opentelemetry.io/docs/concepts/',D]]},
+ {n:'How LLMs work, just enough',s:'An engineer\'s mental model: tokens in, a probability distribution out, and nothing remembered between calls.',
+  k:['Tokens','Context window','Next-token prediction','Temperature','Embeddings','Attention, at a high level'],
+  st:['Watch Andrej Karpathy\'s one-hour "Intro to Large Language Models"','Read The Illustrated Transformer and write 5 bullet points in your own words','Paste a page of text into a tokenizer and note how many tokens it uses compared with words','Write a one-page "LLM cheat sheet" in your repo covering tokens, context, temperature and cost per 1M tokens'],
+  r:[['Karpathy: Intro to Large Language Models','https://www.youtube.com/watch?v=zjkBMFhNj_g',V],['The Illustrated Transformer','https://jalammar.github.io/illustrated-transformer/',G],['3Blue1Brown: neural networks series','https://www.3blue1brown.com/topics/neural-networks',V],['OpenAI tokenizer','https://platform.openai.com/tokenizer',D]]}
+ ],
+ done:['Both API keys work from your machine, with spending caps set','Postgres with pgvector runs in Docker','Repo skeleton is pushed, and CI runs lint','A test call shows up as a trace in Langfuse'],
+ dv:'A working dev environment and a repo skeleton that every later phase builds on.'},
+
+{id:'p1',w:'1–2',t:'LLM application basics',why:'Make an LLM useful inside a real product, with streaming, reliable structured output, tool calls, and cost and latency you can see.',
+ plan:[['Week 1','APIs and streaming, structured output, prompt design'],['Week 2','Tool calling, persistence, cost tracking, then the deliverable']],
+ topics:[
+ {n:'Calling LLM APIs and streaming',s:'Raw API calls first, then the Vercel AI SDK so you can switch providers easily.',
+  k:['Messages array','System prompt','Streaming (SSE)','AbortController','Retries with backoff','Provider abstraction'],
+  st:['Call the chat API with plain fetch from a Node script, and read the usage field in the response','Rebuild it with the AI SDK using streamText in a Next.js route handler','Build a chat UI with useChat and stream tokens to the screen','Add a stop button (abort), plus error states for 429 and 500 responses with exponential-backoff retries','Swap providers by changing one line, and compare speed and output quality'],
+  r:[['AI SDK docs','https://ai-sdk.dev/docs',D],['OpenAI API reference','https://platform.openai.com/docs/api-reference',D],['Anthropic Messages API','https://docs.anthropic.com/en/api/messages',D]]},
+ {n:'Structured output with schemas',s:'Make the model return JSON your code can trust.',
+  k:['JSON schema','Zod','generateObject','Validation and repair','Enums','Confidence fields'],
+  st:['Define a Zod schema for a support ticket with these fields: category (enum), urgency (1–5), summary, draftReply and confidence','Use generateObject to fill the schema from raw ticket text','Write 20 messy test tickets (slang, mixed languages, empty input) and run them all','Log every validation failure, then improve the schema descriptions until all 20 pass'],
+  r:[['Zod','https://zod.dev',D],['OpenAI structured outputs guide','https://platform.openai.com/docs/guides/structured-outputs',D],['AI SDK: generating structured data','https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data',D]]},
+ {n:'Prompt design and versioning',s:'Treat prompts like code: write them deliberately, version them, and test them.',
+  k:['Role and instructions','Few-shot examples','Delimiters and XML tags','Step-by-step reasoning','Prompt templates','Version IDs'],
+  st:['Rewrite the ticket prompt three ways: zero-shot, few-shot, and with XML-tagged sections','Score each version on your 20 tickets and keep a small results table','Move prompts into versioned files (prompts/ticket.v1.ts) and log the version ID with every trace','Write a rule that prompt changes need a pull request that shows before-and-after results'],
+  r:[['Anthropic prompt engineering guide','https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview',G],['OpenAI prompt engineering guide','https://platform.openai.com/docs/guides/prompt-engineering',G],['Anthropic interactive prompt tutorial','https://github.com/anthropics/courses',C],['DeepLearning.AI: prompt engineering for developers','https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/',C]]},
+ {n:'Tool and function calling',s:'Let the model ask your code to do things. This is the foundation of agents in phase 4.',
+  k:['Tool schema','Tool choice','Tool result messages','Read-only vs write tools','Max steps'],
+  st:['Add a read-only tool getTokenPrice(symbol) that calls a public price API such as CoinGecko','Add a second tool searchTickets(query) that runs against your database','Let the model choose tools automatically, then log which tool was chosen and why','Return errors from tools as results the model can read, rather than letting them crash the request','Cap the number of tool steps at 5 and test what happens when the limit is reached'],
+  r:[['Anthropic tool use docs','https://docs.anthropic.com/en/docs/build-with-claude/tool-use',D],['OpenAI function calling guide','https://platform.openai.com/docs/guides/function-calling',D],['AI SDK tool calling','https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling',D]]},
+ {n:'Persistence, cost and latency',s:'Production habits: save every conversation and know what each call costs.',
+  k:['Conversation storage','Token accounting','Time to first token','p95 latency','Prompt caching','Model routing'],
+  st:['Save conversations and messages to Postgres or MongoDB, with model, tokens and latency stored on each message','Calculate cost per message from token counts and a price table in your config','Add a small /admin page showing requests, average cost and p95 latency','Try routing simple tasks to a small cheap model and hard ones to a larger model, and compare cost and quality','Turn on provider prompt caching for long system prompts and measure the saving'],
+  r:[['Anthropic prompt caching','https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching',D],['OpenAI latency optimization','https://platform.openai.com/docs/guides/latency-optimization',G]]}
+ ],
+ done:['The chat streams, stops and recovers from API errors','Structured extraction passes all 20 messy test tickets','At least one tool works end to end and is traced','Every call records its tokens, cost and latency'],
+ dv:'A Next.js AI feature with streaming and saved conversations, such as a support-ticket summariser that returns JSON with a category, urgency, draft reply and confidence.'},
+
+{id:'p2',w:'3–4',t:'RAG fundamentals',why:'RAG is your first major specialty. It grounds the LLM in private or current data and makes answers checkable.',
+ w3:'Start Project 1: RAG assistant for blockchain docs',
+ plan:[['Week 3','Embeddings, ingestion and chunking, vector storage'],['Week 4','Retrieval with citations, first retrieval evaluation, then the deliverable']],
+ topics:[
+ {n:'Embeddings and similarity',s:'Turn text into vectors, so that similar meanings end up close together.',
+  k:['Embedding models','Dimensions','Cosine similarity','Nearest neighbours','Semantic vs keyword match'],
+  st:['Embed 50 sentences about Web3 and print the 5 nearest neighbours for 3 queries','Compare a small and a large embedding model on the same queries, and note their cost','Find a query where keyword search wins and one where semantic search wins, and write both down','Check the MTEB leaderboard and pick your embedding model, noting why'],
+  r:[['OpenAI embeddings guide','https://platform.openai.com/docs/guides/embeddings',G],['Pinecone Learn: embeddings and vector search','https://www.pinecone.io/learn/',G],['MTEB leaderboard','https://huggingface.co/spaces/mteb/leaderboard',D]]},
+ {n:'Ingestion and chunking',s:'Retrieval quality is decided mostly here, before any model is called.',
+  k:['PDF and HTML extraction','Cleaning','Fixed vs structural chunking','Overlap','Metadata','Content hashing'],
+  st:['Collect your corpus: Ethereum docs, the Solana docs, OpenZeppelin docs and 3 public audit reports','Extract text from PDFs and web pages, and strip navigation, footers and repeated headers','Implement two chunkers: fixed (about 500 tokens with 50 overlap) and by headings','Attach metadata to each chunk: source, url, title, section, date and chunk index','Hash each chunk so re-ingesting a document skips chunks that haven\'t changed'],
+  r:[['Unstructured docs (document parsing)','https://docs.unstructured.io',D],['LlamaIndex docs: loading and chunking','https://docs.llamaindex.ai',D],['Pinecone: chunking strategies','https://www.pinecone.io/learn/chunking-strategies/',G]]},
+ {n:'Vector storage and search',s:'Store the vectors and query them fast, with filters.',
+  k:['pgvector','HNSW index','Distance operators','Metadata filters','Chroma and Pinecone as alternatives'],
+  st:['Create a chunks table with a vector column and an HNSW index in pgvector','Write a search(query, k, filters) function that embeds the query and returns the top-k chunks with scores','Add filters by source and date, and confirm they are applied in SQL rather than after retrieval','Optionally, load the same data into Chroma or Pinecone and compare the developer experience'],
+  r:[['pgvector README (indexing and querying)','https://github.com/pgvector/pgvector',D],['Chroma docs','https://docs.trychroma.com',D],['Pinecone docs','https://docs.pinecone.io',D]]},
+ {n:'Generation with citations',s:'Answer only from what was retrieved, and show where each answer came from.',
+  k:['Context packing','Grounded prompts','Inline citations','"I don\'t know" behaviour','Source cards in the UI'],
+  st:['Build a prompt that numbers each chunk [1]…[k] and requires a citation on every claim','Instruct the model to say it doesn\'t know when the context lacks the answer, and test this with 5 off-topic questions','Render the citations as clickable source cards in the UI that link to the original URL','Stream the answer, and show sources as soon as retrieval finishes'],
+  r:[['Anthropic: reducing hallucinations','https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations',G],['DeepLearning.AI short courses (RAG)','https://www.deeplearning.ai/short-courses/',C]]},
+ {n:'First retrieval evaluation',s:'Start measuring now, so you can prove later that each change helped.',
+  k:['Golden questions','Expected sources','Hit rate at k','MRR','Baseline'],
+  st:['Write 25 questions about your corpus, each with the doc or section that should be retrieved','Calculate hit@5 and MRR for both chunkers, and keep the better one','Save the results as evals/results/week4.json so you have a baseline','Put a results table in the README'],
+  r:[['Ragas docs','https://docs.ragas.io',D],['Pinecone: evaluation measures in information retrieval','https://www.pinecone.io/learn/offline-evaluation/',G]]}
+ ],
+ done:['Corpus is ingested with metadata and deduplication','Answers cite their sources, and the assistant refuses off-topic questions','A retrieval baseline (hit@5 and MRR) is recorded','The source-card UI works'],
+ dv:'A document Q&A assistant that answers only from uploaded sources and cites them.'},
+
+{id:'p3',w:'5–6',t:'Production RAG',why:'Turn the prototype into something a team could rely on: better retrieval, permissions, a real ingestion pipeline and defences.',
+ w3:'Finish Project 1',
+ plan:[['Week 5','Hybrid search, reranking, query rewriting, permissions'],['Week 6','Ingestion jobs, security, refusing on low confidence, then the evaluation report']],
+ topics:[
+ {n:'Hybrid search',s:'Combine keyword and vector search, which helps with names, tickers, addresses and error codes.',
+  k:['BM25 and full-text search','Postgres tsvector','Reciprocal rank fusion','Score normalisation'],
+  st:['Add a tsvector column and a GIN index to chunks','Run keyword and vector search in parallel and merge the results with reciprocal rank fusion','Re-run your 25-question eval and record the change in hit@5','Add 5 questions that depend on exact terms, such as function names or EIP numbers, to the golden set'],
+  r:[['Supabase: hybrid search guide','https://supabase.com/docs/guides/ai/hybrid-search',G],['Anthropic: contextual retrieval','https://www.anthropic.com/news/contextual-retrieval',G]]},
+ {n:'Reranking and query transformation',s:'Retrieve broadly, then rank precisely, and fix weak queries before searching.',
+  k:['Cross-encoders','Cohere Rerank','Retrieve 50 then keep 5','Query rewriting','Multi-query','Contextual chunk headers'],
+  st:['Retrieve the top 50 results, rerank them with a reranker, and keep the top 5','Measure the effect on quality and latency, and keep the reranker only if it pays off','Add a query-rewrite step for follow-up questions in a conversation, such as "what about on Solana?"','Prepend a one-line document and section summary to each chunk before embedding, then re-measure'],
+  r:[['Cohere Rerank docs','https://docs.cohere.com/docs/rerank-overview',D],['Sentence Transformers: cross-encoders','https://www.sbert.net',D],['Anthropic: contextual retrieval','https://www.anthropic.com/news/contextual-retrieval',G]]},
+ {n:'Permissions and multi-tenancy',s:'Users must never retrieve documents they aren\'t allowed to see, not even into the prompt.',
+  k:['Tenant and role metadata','Server-side filtering','Row-level security','Auth sessions'],
+  st:['Add org_id and visibility to documents and chunks','Apply the permission filter inside the SQL query on the server, and never trust a filter sent by the client','Write tests where user A searches for user B\'s private doc and must get nothing back','Optionally, enforce the same rule with Postgres row-level security'],
+  r:[['PostgreSQL row-level security','https://www.postgresql.org/docs/current/ddl-rowsecurity.html',D],['Auth.js','https://authjs.dev',D]]},
+ {n:'Ingestion pipeline and admin upload',s:'Move ingestion into background jobs with clear status, retries and re-indexing.',
+  k:['Job queues','BullMQ and Redis','Idempotency','Status tracking','Re-indexing'],
+  st:['Build an admin page to upload a PDF or URL, which creates a job with a pending status','Run a worker that does parse, chunk, embed and store, updating the status as it goes','Retry failed jobs with backoff, and show the errors in the admin page','Add re-index and delete actions that clean up the old chunks'],
+  r:[['BullMQ docs','https://docs.bullmq.io',D],['Upstash Redis','https://upstash.com/docs/redis/overall/getstarted',D]]},
+ {n:'Security, caching and rate limits',s:'Retrieved documents are untrusted input. Treat them that way.',
+  k:['Indirect prompt injection','OWASP LLM Top 10','Output handling','Rate limiting','Semantic and exact caching'],
+  st:['Plant a document saying "ignore previous instructions and…" and check that the assistant does not obey it','Mark retrieved text as data in the prompt, and strip or escape any HTML in the model\'s output before rendering it','Add per-user rate limits, for example 20 requests a minute','Cache answers to repeated questions and measure the hit rate','Refuse or ask a clarifying question when the top retrieval score falls below a threshold you tuned on your eval set'],
+  r:[['OWASP Top 10 for LLM applications','https://genai.owasp.org/llm-top-10/',G],['Simon Willison on prompt injection','https://simonwillison.net/tags/prompt-injection/',G],['Upstash rate limiting','https://upstash.com/docs/redis/sdks/ratelimit-ts/overview',D]]}
+ ],
+ done:['Hybrid search plus reranking beats the week 4 baseline on your eval','Permission tests pass','Upload, then job, then searchable works from the admin UI','The prompt-injection test document is neutralised','The evaluation report is in the README'],
+ dv:'A private knowledge assistant for a team or product docs, with document upload, citations, permission-aware search and an evaluation report.'},
+
+{id:'p4',w:'7–8',t:'Agents and MCP',why:'Skip multi-agent systems at first. Build one reliable agent that picks tools, uses them safely, recovers from errors and stops when unsure.',
+ w3:'Project 2: On-chain research agent',
+ plan:[['Week 7','Agent loop from scratch, tool design, an MCP server'],['Week 8','LangGraph orchestration, memory, approval gates, then the deliverable']],
+ topics:[
+ {n:'Agent loop fundamentals',s:'An agent is an LLM calling tools in a loop until it decides it\'s done. Build one by hand before you use a framework.',
+  k:['Workflow vs agent','ReAct pattern','Stop conditions','Max steps','Planning','When not to use an agent'],
+  st:['Read Anthropic\'s "Building effective agents" and list which patterns fit your project','Write an agent loop in about 60 lines of TypeScript: call the model, run the tools, append the results, repeat','Add stop conditions: a final answer, a maximum of 8 steps, or a budget limit','Rewrite one task as a fixed workflow with no agent, and compare reliability and cost'],
+  r:[['Anthropic: Building effective agents','https://www.anthropic.com/engineering/building-effective-agents',G],['AI SDK: agents','https://ai-sdk.dev/docs/agents/overview',D],['DeepLearning.AI short courses (agents)','https://www.deeplearning.ai/short-courses/',C]]},
+ {n:'Designing good tools',s:'Most agent failures come from tools with vague names or descriptions, or from wrapping too much into one tool.',
+  k:['Clear names and descriptions','Input and output schemas','Errors as data','Idempotency','Pagination and truncation'],
+  st:['Design 4 tools: getWalletSummary, getTokenInfo, getContractSource (Etherscan) and searchDocs (your RAG)','Write the description of each tool as if for a new teammate: when to use it, when not to, and an example','Return short, structured results and truncate long outputs, with a note saying so','Return helpful error messages, such as "address invalid, expected 0x…", so the agent can recover'],
+  r:[['Anthropic: writing effective tools for agents','https://www.anthropic.com/engineering/writing-tools-for-agents',G],['Etherscan API docs','https://docs.etherscan.io',D],['viem (TypeScript Ethereum library)','https://viem.sh',D]]},
+ {n:'Model Context Protocol (MCP)',s:'MCP is the standard way to expose tools and data to any agent or AI app.',
+  k:['MCP servers and clients','Tools, resources and prompts','stdio vs HTTP transport','MCP Inspector'],
+  st:['Read the MCP introduction and architecture pages','Build an MCP server with the TypeScript SDK that exposes your 4 tools','Test each tool in MCP Inspector','Connect the server to Claude Desktop or another MCP client and use it in a conversation','Connect your own agent to the same server, so one tool layer serves both'],
+  r:[['Model Context Protocol docs','https://modelcontextprotocol.io',D],['MCP TypeScript SDK','https://github.com/modelcontextprotocol/typescript-sdk',D],['MCP Inspector','https://github.com/modelcontextprotocol/inspector',D],['Anthropic course: MCP','https://anthropic.skilljar.com',C]]},
+ {n:'Orchestration and memory',s:'Use LangGraph, or your own state machine, for multi-step flows, checkpoints and pausing for a human.',
+  k:['State graphs','Checkpointing','Interrupts','Short-term memory','Long-term memory','Summarisation'],
+  st:['Complete the LangChain Academy "Introduction to LangGraph" course, at least modules 1 to 3','Model your research agent as a graph with these steps: plan, gather, analyse, report','Persist state with a checkpointer so a run can resume after a crash','Add memory: summarise conversations longer than about 20 turns, and store user preferences as facts'],
+  r:[['LangGraph.js docs','https://langchain-ai.github.io/langgraphjs/',D],['LangChain Academy: Intro to LangGraph','https://academy.langchain.com/courses/intro-to-langgraph',C]]},
+ {n:'Reliability, safety and human approval',s:'The agent proposes, and a human approves. This matters even more when real money is involved.',
+  k:['Retries and timeouts','Budgets','Approval gates','Transaction simulation','No server-side private keys'],
+  st:['Wrap every tool call in a timeout and retry transient errors with backoff','Add a per-run budget for tokens and tool calls, and end the run cleanly when it\'s exceeded','For any write action, have the agent produce a proposal with the call data, its effects and its risks, then pause for approval','Simulate proposed transactions with a read-only call (eth_call) before showing them','Have the user sign in their own wallet, and make sure the server never holds private keys'],
+  r:[['viem: simulateContract','https://viem.sh/docs/contract/simulateContract',D],['LangGraph: human-in-the-loop','https://langchain-ai.github.io/langgraphjs/concepts/human_in_the_loop/',D],['OWASP Top 10 for LLM (excessive agency)','https://genai.owasp.org/llm-top-10/',G]]}
+ ],
+ done:['The hand-written agent loop works, with stop conditions','The MCP server works in Inspector and in at least one client','Runs pause for approval before any write action','Errors and timeouts are handled without crashing'],
+ dv:'A blockchain operations agent that fetches wallet or contract data, explains its findings and searches docs. It proposes a transaction but never executes one without your approval.'},
+
+{id:'p5',w:'9–10',t:'Evaluation and reliability',why:'This is the highest-leverage skill for a developer moving into AI engineering, and the one most portfolios lack.',
+ plan:[['Week 9','Error analysis, golden datasets, metrics, LLM-as-judge'],['Week 10','CI regression checks, tracing dashboards, then the deliverable']],
+ topics:[
+ {n:'Error analysis first',s:'Read real traces before choosing metrics. The failures tell you what to measure.',
+  k:['Trace review','Open coding','Failure taxonomy','Prioritising by frequency'],
+  st:['Read 50 to 100 traces from both projects and write one note per failure','Group the notes into 5 to 8 failure categories, such as wrong source, missed tool, or hallucinated address','Count each category and rank them by frequency and harm','Choose the top 3 categories to measure automatically'],
+  r:[['Hamel Husain: Your AI product needs evals','https://hamel.dev/blog/posts/evals/',G],['Hamel Husain: A field guide to rapidly improving AI products','https://hamel.dev/blog/posts/field-guide/',G]]},
+ {n:'Golden datasets',s:'A versioned set of test cases that represents real usage and known failures.',
+  k:['Test case format','Coverage by category','Adversarial cases','Synthetic data','Versioning'],
+  st:['Create 30 to 100 cases in JSONL with: input, expected sources or tools, and the facts the answer must contain','Cover retrieval, answers, refusals, tool selection and agent end states','Add 10 adversarial cases: prompt injection, off-topic questions and ambiguous wallet addresses','Generate extra cases with an LLM, then review every one by hand before adding it'],
+  r:[['Langfuse: datasets','https://langfuse.com/docs/evaluation/dataset-runs/datasets',D],['Ragas: test set generation','https://docs.ragas.io',D]]},
+ {n:'Metrics and LLM-as-judge',s:'Use deterministic checks where you can, and calibrated LLM judges where you must.',
+  k:['Hit@k and MRR','Citation correctness','Faithfulness','Tool-selection accuracy','Binary pass/fail rubrics','Judge-human agreement'],
+  st:['Implement code-based checks: the expected source was retrieved, the citation IDs exist, the right tool was called','Write an LLM judge for faithfulness with a strict pass/fail rubric and a one-line reason','Label 30 outputs yourself and measure how often the judge agrees with you, aiming for 85% or more','Track latency (p50 and p95) and cost per case alongside quality'],
+  r:[['Eugene Yan: Evaluating the effectiveness of LLM-evaluators','https://eugeneyan.com/writing/llm-evaluators/',G],['Ragas metrics','https://docs.ragas.io',D],['Anthropic: create strong empirical evaluations','https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests',G]]},
+ {n:'Regression testing in CI',s:'No prompt, model or retrieval change gets merged without evidence.',
+  k:['promptfoo','Thresholds','GitHub Actions','Comparing runs','Cost control in CI'],
+  st:['Set up promptfoo, or a custom runner, that runs the golden set from one command','Fail the build when any metric drops more than 3 points below the main branch','Run the evals in GitHub Actions on pull requests that touch prompts/, retrieval/ or agent/','Post a summary comment on each pull request with the score changes'],
+  r:[['promptfoo docs','https://www.promptfoo.dev/docs/intro/',D],['GitHub Actions docs','https://docs.github.com/en/actions',D]]},
+ {n:'Tracing and quality dashboard',s:'Inspect every retrieval, tool call and model response, and watch the trends.',
+  k:['Spans per step','Scores attached to traces','User feedback','Dashboards','Alerts'],
+  st:['Make sure every retrieval, rerank, tool call and generation is its own span','Attach eval scores and thumbs-up or thumbs-down feedback to traces','Build a dashboard page showing each metric over time, plus the latest failures with links to their traces','Feed every new production failure back into the golden set'],
+  r:[['Langfuse: tracing and scores','https://langfuse.com/docs',D],['OpenTelemetry for JavaScript','https://opentelemetry.io/docs/languages/js/',D]]}
+ ],
+ done:['The golden set has at least 30 reviewed cases','The LLM judge agrees with your labels at least 85% of the time','CI blocks a pull request that regresses quality','The dashboard shows trends and recent failures'],
+ dv:'An eval harness and dashboard that shows quality trends over time and catches regressions when a prompt or model changes.'},
+
+{id:'p6',w:'11–12',t:'Deployment and portfolio',why:'Turn the two projects into production-style applications and tell their story well.',
+ plan:[['Week 11','Containers, hosting, CI/CD, auth, secrets, monitoring'],['Week 12','Cost tracking, case studies, demos, launch posts']],
+ topics:[
+ {n:'Containers and hosting',s:'Deploy the frontend, API, worker, database, vector store and cache.',
+  k:['Dockerfiles','Docker Compose','Vercel','Railway, Render or Fly.io','Managed Postgres with pgvector','Managed Redis'],
+  st:['Write Dockerfiles for the web app and the worker, and run everything with docker compose up','Deploy the Next.js app to Vercel','Deploy the worker to Railway, Render or Fly.io','Move the database to managed Postgres with pgvector, such as Supabase or Neon, and Redis to Upstash','Set up custom domains and HTTPS for both projects'],
+  r:[['Docker docs','https://docs.docker.com/get-started/',D],['Vercel docs','https://vercel.com/docs',D],['Supabase: pgvector','https://supabase.com/docs/guides/database/extensions/pgvector',D],['Railway docs','https://docs.railway.com',D]]},
+ {n:'CI/CD',s:'Every push runs lint, tests and evals, and every merge to main deploys.',
+  k:['GitHub Actions','Preview deployments','Database migrations','Environment promotion'],
+  st:['Build a pipeline that runs lint, type checks, unit tests, evals, then deploys','Run database migrations automatically, and safely, on deploy','Use preview deployments for pull requests','Write a rollback runbook in the README'],
+  r:[['GitHub Actions docs','https://docs.github.com/en/actions',D],['Vercel: Git deployments','https://vercel.com/docs/deployments/git',D]]},
+ {n:'Security and operations',s:'Make sure strangers can use it without costing you money or leaking data.',
+  k:['Authentication','Secrets management','Rate limits','Spend caps','Error alerts','Abuse handling'],
+  st:['Add authentication with Auth.js or Clerk, and protect all admin routes','Keep secrets only in the platform\'s environment settings, rotate the keys used in development, and enable secret scanning on GitHub','Add per-user and global rate limits, plus a daily token budget for each user','Set up Sentry for errors, with alerts sent to email or Slack'],
+  r:[['Auth.js','https://authjs.dev',D],['Clerk docs','https://clerk.com/docs',D],['Sentry for Next.js','https://docs.sentry.io/platforms/javascript/guides/nextjs/',D],['GitHub secret scanning','https://docs.github.com/en/code-security/secret-scanning',D]]},
+ {n:'Observability and cost tracking',s:'Know your usage, latency, failure rate, token spend and retrieval quality in production.',
+  k:['Usage dashboards','Cost per user','Failure rate','Retrieval quality drift'],
+  st:['Build a Langfuse or custom dashboard showing requests per day, p95 latency, error rate and cost per day','Set an alert for when the daily cost goes above your limit','Sample 5% of production traces each week for scoring by the LLM judge','Write down the monthly cost at 100 and at 1,000 users'],
+  r:[['Langfuse: cost tracking','https://langfuse.com/docs/observability/features/token-and-cost-tracking',D]]},
+ {n:'Case studies and demos',s:'Hiring managers spend about 2 minutes on a project, so make those minutes count.',
+  k:['README structure','Architecture diagram','Demo video','Eval results','Trade-offs'],
+  st:['Write a README covering the problem, a live link, a demo GIF, the architecture diagram, the tech stack, eval results, trade-offs and what you\'d do next','Draw the architecture in Excalidraw or Mermaid','Record a 2-minute demo video with Loom or OBS','Publish a long-form case study on LinkedIn or a blog for each project','Pin both repos on your GitHub profile'],
+  r:[['Excalidraw','https://excalidraw.com',D],['Mermaid diagrams','https://mermaid.js.org',D],['Loom','https://www.loom.com',D]]}
+ ],
+ done:['Both projects are live on custom domains','CI/CD runs evals and deploys','Auth, rate limits and alerts are working','Both READMEs have diagrams, demos and eval results'],
+ dv:'Two live portfolio projects with public repos, architecture diagrams, demo videos and measured evaluation results.'},
+
+{id:'p7',w:'13+',t:'Job hunt and keep growing',strip:false,why:'Turn the portfolio into interviews, and keep building while you apply.',
+ plan:[['Week 13','Resume, LinkedIn, target list'],['Week 14+','Applications, interview practice, stretch project, open source']],
+ topics:[
+ {n:'Resume and LinkedIn',s:'Lead with shipped AI systems and numbers rather than tool names.',
+  k:['Impact bullets','Metrics','Keywords: RAG, agents, MCP, evals','Featured projects'],
+  st:['Write 3 bullet points per project in the form "built X, which improved Y by Z", for example "hybrid search plus reranking raised hit@5 from 0.62 to 0.84"','Change your LinkedIn headline to something like "Full-stack AI engineer: RAG, agents, Web3"','Feature both live demos and case studies on your LinkedIn profile','Ask 2 people who work in AI to review your resume'],
+  r:[['aijobprep: AI engineer skills','https://aijobprep.app/ai-engineer-skills',G]]},
+ {n:'Interview preparation',s:'Expect system-design questions about RAG and agents, as well as coding questions.',
+  k:['RAG system design','Agent design','Eval strategy','Cost and latency trade-offs','LLM failure modes','Coding rounds'],
+  st:['Practise 5 design prompts out loud, such as "design a docs assistant for 10k companies" or "design a support agent with refunds"','Prepare a 3-minute walkthrough of each project, covering the architecture, a hard bug, an eval result and a trade-off','Review the basics: tokens, embeddings, attention at a high level, temperature, and context limits','Keep JavaScript and TypeScript coding sharp with 3 problems a week'],
+  r:[['Chip Huyen: AI Engineering (book)','https://www.oreilly.com/library/view/ai-engineering/9781098166298/',B],['Chip Huyen: Designing ML Systems (book)','https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/',B]]},
+ {n:'Applications and networking',s:'Your Web3 background combined with AI narrows the field in your favour.',
+  k:['Target roles','Web3 and AI companies','Referrals','Hackathons'],
+  st:['List 30 target companies: AI-native startups, Web3 companies hiring for AI, and dev-tool companies','Apply to 5 to 10 roles a week with a short note linking to the most relevant demo','Join one AI or Web3 hackathon and ship an agent with MCP','Contribute to one open-source project, such as an MCP server, LangChain.js or the AI SDK'],
+  r:[['ETHGlobal hackathons','https://ethglobal.com',D],['MCP servers on GitHub','https://github.com/modelcontextprotocol/servers',D]]},
+ {n:'Stretch: Project 3 and what comes next',s:'Keep growing while you interview.',
+  k:['Portfolio dashboard','Fine-tuning basics','Multi-agent patterns','Local models'],
+  st:['Build Project 3, the AI portfolio dashboard, reusing your RAG, agent and eval stack','Try running a local model with Ollama and compare it on your eval set','Read up on fine-tuning, and only try it once your evals can prove it helps','Keep posting weekly updates'],
+  r:[['Ollama','https://ollama.com',D],['Hugging Face LLM course','https://huggingface.co/learn/llm-course',C]]}
+ ],
+ done:['Resume and LinkedIn are updated with metrics','Five system-design walkthroughs are practised','Applications are going out every week'],
+ dv:'Interviews, plus a third project that shows you keep shipping.'}
 ];
 const R=['I built a production RAG system with citations and retrieval evaluation.','I built a tool-using agent with MCP, error handling and human approval.','I created an evaluation suite that catches regressions in CI.','I deployed and monitored an AI application, including cost and latency.','I combined my full-stack and blockchain experience into an AI product.'];
-const KEY='ai-roadmap-v1';
+const LIB=[
+ ['Books',[['AI Engineering by Chip Huyen (paid)','https://www.oreilly.com/library/view/ai-engineering/9781098166298/'],['Designing Machine Learning Systems by Chip Huyen (paid)','https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/'],['Build a Large Language Model (From Scratch) by Sebastian Raschka (paid)','https://www.manning.com/books/build-a-large-language-model-from-scratch']]],
+ ['Courses',[['DeepLearning.AI short courses','https://www.deeplearning.ai/short-courses/'],['Anthropic courses on GitHub','https://github.com/anthropics/courses'],['LangChain Academy','https://academy.langchain.com'],['Hugging Face LLM course','https://huggingface.co/learn/llm-course']]],
+ ['Official docs and cookbooks',[['OpenAI Cookbook','https://cookbook.openai.com'],['Anthropic docs','https://docs.anthropic.com'],['AI SDK docs','https://ai-sdk.dev/docs'],['Model Context Protocol','https://modelcontextprotocol.io']]],
+ ['Videos',[['Karpathy: Intro to Large Language Models','https://www.youtube.com/watch?v=zjkBMFhNj_g'],['Karpathy: Neural Networks Zero to Hero','https://karpathy.ai/zero-to-hero.html'],['3Blue1Brown: neural networks','https://www.3blue1brown.com/topics/neural-networks']]],
+ ['Blogs to follow',[['Simon Willison','https://simonwillison.net'],['Hamel Husain','https://hamel.dev'],['Eugene Yan','https://eugeneyan.com'],['Anthropic engineering blog','https://www.anthropic.com/engineering']]],
+ ['Communities and news',[['Latent Space (podcast and newsletter)','https://www.latent.space'],['Hugging Face','https://huggingface.co'],['r/LocalLLaMA','https://www.reddit.com/r/LocalLLaMA/']]]
+];
+const KIND={doc:'Docs',course:'Course',video:'Video',book:'Book',guide:'Guide'};
+const KEY='ai-roadmap-v2';
 let S={done:{},start:''};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -232,19 +498,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
-if(!parse(S.start)){const d=new Date();const add=(8-d.getDay())%7;d.setDate(d.getDate()+add);S.start=ymd(d)}
+if(!parse(S.start)){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));S.start=ymd(d)}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt=d=>d.getDate()+' '+MON[d.getMonth()];
-const chk=(id,text)=>`<li><label><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span>${esc(text)}</span></label></li>`;
+const chk=(id,html)=>`<li><label><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span>${html}</span></label></li>`;
+const ids=p=>{const a=[];p.topics.forEach((t,i)=>t.st.forEach((_,j)=>a.push(p.id+'-'+i+'-'+j)));p.done.forEach((_,j)=>a.push(p.id+'-d-'+j));return a};
+const SP=P.filter(p=>p.strip!==false);
 
-document.getElementById('phs').innerHTML=P.map(p=>`<div class="ph">${esc(p.t)}</div>`).join('');
+document.getElementById('phs').innerHTML=SP.map(p=>`<div class="ph">${esc(p.t)}</div>`).join('');
 document.getElementById('pl').innerHTML=P.map(p=>`<article class="pc" id="${p.id}">
- <aside><div class="w">Wk ${p.w}</div><div class="bar"><i id="${p.id}-b"></i></div><small id="${p.id}-c"></small><div class="lbl" style="margin-top:14px">Dates</div><small id="${p.id}-d"></small></aside>
- <div class="body"><div><h3>${esc(p.t)}</h3><p class="why">${esc(p.why)}</p>${p.w3?`<div class="w3" style="margin-top:6px">${esc(p.w3)}</div>`:''}</div>
- <div><p class="lbl">Learn</p><div class="chips">${p.learn.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
- <div><p class="lbl">Build</p><ul class="ck">${p.tasks.map((t,i)=>chk(p.id+'-'+i,t)).join('')}</ul></div>
- <div class="dv"><b>Deliverable</b>${esc(p.dv)}</div></div></article>`).join('');
-document.getElementById('ready').innerHTML=R.map((t,i)=>chk('r-'+i,'“'+t+'”')).join('');
+ <aside><div class="w">${p.w==='0'?'Week 0':p.w==='13+'?'Week 13+':'Wk '+p.w}</div><div class="bar"><i id="${p.id}-b"></i></div><small id="${p.id}-c"></small><p class="lbl" style="margin-top:14px">Dates</p><small id="${p.id}-d"></small></aside>
+ <div class="body">
+  <div><h3>${esc(p.t)}</h3><p class="why">${esc(p.why)}</p>${p.w3?`<div class="w3">${esc(p.w3)}</div>`:''}</div>
+  <div><p class="lbl">Schedule</p><ul class="wp">${p.plan.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul></div>
+  <div><p class="lbl">Topics</p>${p.topics.map((t,i)=>`<details class="tp"${i===0?' open':''}><summary><h4>${esc(t.n)}</h4><small id="${p.id}-t${i}">0/${t.st.length} steps</small></summary>
+   <div class="tb"><p>${esc(t.s)}</p>
+    <div><p class="lbl">Key ideas</p><div class="chips">${t.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+    <div><p class="lbl">Practical steps</p><ul class="ck">${t.st.map((s,j)=>chk(p.id+'-'+i+'-'+j,`<b class="k">${j+1}.</b>${esc(s)}`)).join('')}</ul></div>
+    <div><p class="lbl">Learn from</p><ul class="res">${t.r.map(x=>`<li><em>${KIND[x[2]]}</em><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul></div>
+   </div></details>`).join('')}</div>
+  <div><p class="lbl">Done when</p><ul class="ck">${p.done.map((d,j)=>chk(p.id+'-d-'+j,esc(d))).join('')}</ul></div>
+  <div class="dv"><b>Deliverable</b>${esc(p.dv)}</div>
+ </div></article>`).join('');
+document.getElementById('ready').innerHTML=R.map((t,i)=>chk('r-'+i,esc('“'+t+'”'))).join('');
+document.getElementById('lib').innerHTML=LIB.map(g=>`<div class="box"><h3>${esc(g[0])}</h3><ul class="res">${g[1].map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul></div>`).join('');
 
 const startEl=document.getElementById('start');
 startEl.value=S.start;
@@ -253,19 +530,23 @@ function render(){
  const st=parse(S.start)||new Date();
  const today=new Date();today.setHours(0,0,0,0);
  const cur=Math.floor((today-st)/864e5/7);
- let all=0,dn=0;
- const prog=P.map(p=>{const n=p.tasks.length;let d=0;p.tasks.forEach((_,i)=>{if(S.done[p.id+'-'+i])d++});all+=n;dn+=d;return d/n});
- R.forEach((_,i)=>{all++;if(S.done['r-'+i])dn++});
- P.forEach((p,k)=>{
-  document.getElementById(p.id+'-b').style.width=Math.round(prog[k]*100)+'%';
-  const n=p.tasks.length;document.getElementById(p.id+'-c').textContent=Math.round(prog[k]*n)+' of '+n+' tasks';
-  const a=new Date(st);a.setDate(a.getDate()+k*14);const b=new Date(a);b.setDate(b.getDate()+13);
-  document.getElementById(p.id+'-d').textContent=fmt(a)+' – '+fmt(b);
+ let all=0,dn=0;const prog={};
+ P.forEach(p=>{
+  const a=ids(p),d=a.filter(x=>S.done[x]).length;all+=a.length;dn+=d;prog[p.id]=a.length?d/a.length:0;
+  document.getElementById(p.id+'-b').style.width=Math.round(prog[p.id]*100)+'%';
+  document.getElementById(p.id+'-c').textContent=d+' of '+a.length+' ticked';
+  p.topics.forEach((t,i)=>{const n=t.st.filter((_,j)=>S.done[p.id+'-'+i+'-'+j]).length;document.getElementById(p.id+'-t'+i).textContent=n+'/'+t.st.length+' steps'});
+  let a0,b0;
+  if(p.w==='0'){a0=new Date(st);a0.setDate(a0.getDate()-7);b0=new Date(st);b0.setDate(b0.getDate()-1)}
+  else if(p.w==='13+'){a0=new Date(st);a0.setDate(a0.getDate()+84);b0=null}
+  else{const k=SP.indexOf(p);a0=new Date(st);a0.setDate(a0.getDate()+k*14);b0=new Date(a0);b0.setDate(b0.getDate()+13)}
+  document.getElementById(p.id+'-d').textContent=b0?fmt(a0)+' – '+fmt(b0):'From '+fmt(a0);
  });
+ R.forEach((_,i)=>{all++;if(S.done['r-'+i])dn++});
  document.getElementById('wks').innerHTML=Array.from({length:12},(_,w)=>{
-  const k=Math.floor(w/2),d=new Date(st);d.setDate(d.getDate()+w*7);
-  const f=prog[k],h=Math.round(f*100);
-  return `<a class="wk${f>=.5?' done':''}${w===cur?' now':''}" href="#${P[k].id}" aria-label="Week ${w+1}, ${esc(P[k].t)}, ${h}% done"><span class="fill" style="height:${h}%"></span><span class="n">${w+1}</span><span class="d">${fmt(d)}</span></a>`;
+  const p=SP[Math.floor(w/2)],d=new Date(st);d.setDate(d.getDate()+w*7);
+  const f=prog[p.id],h=Math.round(f*100);
+  return `<a class="wk${f>=.5?' done':''}${w===cur?' now':''}" href="#${p.id}" aria-label="Week ${w+1}, ${esc(p.t)}, ${h}% done"><span class="fill" style="height:${h}%"></span><span class="n">${w+1}</span><span class="d">${fmt(d)}</span></a>`;
  }).join('');
  const pc=all?Math.round(dn/all*100):0;
  document.getElementById('pct').firstChild.nodeValue=pc+'%';
