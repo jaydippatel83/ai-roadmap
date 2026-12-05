@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engineer Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal study plan to work through for 12 weeks
+   IDEA a pharmacy-style course label: one box, clear dose per week, ticked as taken
+   PICTURE 12-week strip, each week a cell that fills as its tasks are ticked, "you are here" marker
+   COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT title across top, strip full width beneath, then phase cards in one column, extras in two */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#e6f2ec);--mute:light-dark(#4b5551,#9fb4aa);--em:light-dark(#00a86b,#19c486);--emd:light-dark(#00804f,#5fe0ad);--pink:light-dark(#ffd6e0,#3b1f28);--card:light-dark(#fff,#0a1f16);--line:light-dark(#d9e3de,#1d3a2d);--soft:light-dark(#eaf7f1,#0c2a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:20px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--emd)}
+input,button{font:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--em);color:#fff;padding-bottom:28px}
+.top h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.top p{margin:12px 0 0;max-width:62ch;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.ctl input{height:44px;padding:0 10px;border:2px solid #fff;border-radius:6px;background:#fff;color:#111;font-size:16px}
+.ctl button{height:44px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.ctl button:hover{background:rgba(255,255,255,.15)}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:600;display:block;margin-top:4px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="meta">
+   <div>
+    <h1>AI Engineer Roadmap</h1>
+    <p>12 weeks from MERN developer to AI full-stack engineer. LLM APIs, then RAG, agents and MCP, evaluation, and shipping. 10 to 15 focused hours a week, and every phase ends in something you can deploy and demo.</p>
+   </div>
+   <div class="ctl">
+    <div class="big" id="pct">0%<small id="pctl">0 of 0 tasks done</small></div>
+    <label for="start">Start date<input type="date" id="start"></label>
+    <button id="reset" type="button">Clear ticks</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.strip{background:var(--em);padding-top:0}
+.phases,.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.ph{grid-column:span 2;color:#fff;font-weight:600;font-size:14px;line-height:1.2;padding:0 2px 8px;border-bottom:3px solid rgba(255,255,255,.6)}
+.weeks{margin-top:10px}
+.wk{position:relative;height:150px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;color:#fff;text-decoration:none;display:block}
+.wk .fill{position:absolute;inset:auto 0 0 0;background:var(--pink);transition:height .5s ease}
+.wk .n{position:relative;display:block;padding:8px 8px 0;font-size:28px;font-weight:800;line-height:1}
+.wk .d{position:relative;display:block;padding:2px 8px;font-size:13px;white-space:nowrap}
+.wk.done .n,.wk.done .d{color:#111}
+.wk.now{outline:3px solid #111;outline-offset:-3px}
+.wk.now::after{content:"You are here";position:absolute;bottom:8px;left:8px;right:8px;font-size:13px;font-weight:700;color:#111;background:#fff;border-radius:4px;padding:2px 6px;text-align:center}
+.legend{margin-top:12px;color:#fff;font-size:14px}
+@media(max-width:700px){.phases{display:none}.weeks{grid-template-columns:repeat(6,minmax(0,1fr))}.wk{height:110px}.wk .n{font-size:22px}.wk.now::after{content:"Now"}}
+</style>
+<section class="band strip" aria-label="12-week progress">
+ <div class="wrap">
+  <div class="phases" id="phs"></div>
+  <div class="weeks" id="wks"></div>
+  <div class="legend">Each week fills pink as you tick off its phase's tasks. Tap a week to jump to its plan.</div>
+ </div>
+</section>
+
+<style>
+.pl{display:grid;gap:22px}
+.pc{border:2px solid var(--ink);border-radius:10px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);overflow:hidden;background:var(--card)}
+.pc aside{background:var(--soft);padding:20px;border-right:2px solid var(--ink)}
+.pc aside .w{font-size:38px;font-weight:800;line-height:1;color:var(--emd)}
+.pc aside .bar{height:10px;border-radius:5px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.pc aside .bar i{display:block;height:100%;background:var(--em);transition:width .4s}
+.pc aside small{color:var(--mute);font-size:14px}
+.pc .body{padding:20px 22px;display:grid;gap:16px}
+.pc .why{margin:6px 0 0;color:var(--mute)}
+.lbl{font-size:14px;font-weight:700;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer;min-height:44px}
+.ck label:hover{background:var(--soft)}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--em);flex:none}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.dv{background:var(--pink);color:light-dark(#111,#ffe8ee);border-radius:8px;padding:12px 14px}
+.dv b{display:block;font-size:14px}
+.w3{font-size:14px;color:var(--emd);font-weight:600}
+@media(max-width:700px){.pc{grid-template-columns:1fr}.pc aside{border-right:0;border-bottom:2px solid var(--ink)}}
+</style>
+<section class="band" aria-labelledby="plan-h">
+ <div class="wrap">
+  <h2 id="plan-h">The plan, phase by phase</h2>
+  <p style="max-width:66ch;color:var(--mute)">Learn one capability only after you can build and demo it. Build UI and APIs in Next.js and Node, and reach for Python only where it is genuinely needed. Add evaluation from week one: a feature without measured quality is still a demo.</p>
+  <div class="pl" id="pl"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.box{border:2px solid var(--ink);border-radius:10px;padding:20px 22px;background:var(--card)}
+.box h3{margin-bottom:12px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched b{font-size:17px}
+.proj{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.proj li{border-left:6px solid var(--em);padding:4px 0 4px 14px}
+.proj b{display:block}
+.proj small{color:var(--mute);font-size:14px}
+.no{margin:0;padding-left:20px}
+.no li{padding:3px 0}
+.green{background:var(--soft)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+@media(max-width:420px){.sched li{grid-template-columns:1fr;gap:0}}
+</style>
+<section class="band green" aria-label="How to work">
+ <div class="wrap two">
+  <div class="box">
+   <h3>Your weekly rhythm</h3>
+   <ul class="sched">
+    <li><b>Mon–Tue</b><span>Learn the concept and build a minimal proof of concept.</span></li>
+    <li><b>Wed–Thu</b><span>Integrate it into a real app and handle the edge cases.</span></li>
+    <li><b>Friday</b><span>Add tests, evaluation, observability and security.</span></li>
+    <li><b>Weekend</b><span>Deploy, document, and record a short demo.</span></li>
+    <li><b>Every week</b><span>Post a short LinkedIn or GitHub update on what you built and what failed.</span></li>
+   </ul>
+   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Got extra time? Extend the current project rather than adding disconnected tutorials.</p>
+  </div>
+  <div class="box">
+   <h3>Portfolio theme: AI agents for Web3</h3>
+   <ol class="proj">
+    <li><b>RAG assistant for blockchain docs</b>Answers from protocol docs, audits, whitepapers and transaction guides, with citations.<br><small>Built in weeks 3–6</small></li>
+    <li><b>On-chain research agent</b>Fetches wallet, token, contract or transaction data and writes a structured risk and summary report.<br><small>Built in weeks 7–8</small></li>
+    <li><b>AI-powered portfolio dashboard</b>Portfolio data plus market context, with an LLM explanation of changes and risks.<br><small>Stretch project after week 12</small></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="Readiness">
+ <div class="wrap two">
+  <div class="box">
+   <h3>Ready to apply when you can say…</h3>
+   <ul class="ck" id="ready"></ul>
+   <p style="margin:12px 0 0;color:var(--mute);font-size:15px">That profile beats one that only lists "prompt engineering" or "used the ChatGPT API".</p>
+  </div>
+  <div class="box">
+   <h3>Postpone until the core is shipped</h3>
+   <ul class="no">
+    <li>Fine-tuning and PEFT/LoRA</li>
+    <li>Training models from scratch</li>
+    <li>Deep learning maths beyond what embeddings and transformers need</li>
+    <li>Complex multi-agent frameworks</li>
+    <li>Kubernetes, unless a target role asks for it</li>
+   </ul>
+   <p style="margin:14px 0 0;color:var(--mute);font-size:15px">Most applied AI roles weigh LLM integration, RAG, agent design, evaluation and reliable deployment above research-level ML depth.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+footer ul{margin:6px 0 0;padding-left:18px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <b style="color:var(--ink)">Sources cited in your plan</b>
+  <ul>
+   <li><a href="https://dataskew.io/roadmaps/ai-engineering/">dataskew.io: AI engineering roadmap</a></li>
+   <li><a href="https://aijobprep.app/ai-engineer-skills">aijobprep.app: AI engineer skills</a></li>
+   <li><a href="https://inferenceacademy.com/paths/ai-application-engineer">inferenceacademy.com: AI application engineer path</a></li>
+   <li><a href="https://app.learnxops.com/career-roadmaps/llm-application-engineer">learnxops: LLM application engineer roadmap</a></li>
+   <li><a href="https://www.kdnuggets.com/how-to-become-an-ai-engineer-in-2026-a-self-study-roadmap">KDnuggets: How to become an AI engineer in 2026</a></li>
+  </ul>
+  <p style="margin:10px 0 0">Ticks and start date are saved in this browser only.</p>
+ </div>
+</footer>
+
+<script>
+{
+const P=[
+ {id:'p1',w:'1–2',t:'LLM application basics',why:'Make an LLM useful inside a real product.',
+  learn:['LLM APIs','Tokens','Streaming','Structured JSON output','Prompt design','Tool / function calling','Cost and latency','Prompt versioning'],
+  tasks:['Call an LLM API with streaming responses in Next.js','Return reliable JSON with structured outputs or schema validation (e.g. Zod)','Implement tool calling for one or two safe actions','Track token usage, latency and cost per request','Version prompts so you can test changes without breaking behaviour','Save conversations to the database'],
+  dv:'A Next.js AI feature with streaming and saved conversations, e.g. a support-ticket summariser returning JSON with category, urgency, draft reply and confidence.'},
+ {id:'p2',w:'3–4',t:'RAG fundamentals',why:'RAG is your first major specialty: it grounds the LLM in private or current data.',
+  learn:['Embeddings','Chunking','Vector search','Metadata filters','pgvector / Pinecone / ChromaDB','Citations','Retrieval evaluation'],
+  tasks:['Build ingestion: PDF, URL and text extraction, cleaning, chunking, metadata','Store embeddings in a vector store','Implement vector search with metadata filters','Answer only from retrieved sources and return citations','Write a first set of questions with expected sources to check retrieval'],
+  dv:'A document Q&A assistant that answers only from uploaded sources and cites them.',w3:'Start Project 1: RAG assistant for blockchain docs'},
+ {id:'p3',w:'5–6',t:'Production RAG',why:'Turn the prototype into something a team could rely on.',
+  learn:['Hybrid search','Reranking','Permissions','Ingestion pipeline','Caching','Rate limits','Prompt-injection defences'],
+  tasks:['Add hybrid keyword-plus-vector search','Add a reranking step','Make search permission-aware','Refuse to answer when retrieval confidence is low','Add caching and rate limits','Defend against prompt injection in retrieved content','Build an admin upload flow','Produce a retrieval and answer-quality evaluation report'],
+  dv:'A private knowledge assistant for a team or product docs with document upload, citations, permission-aware search and an evaluation report.',w3:'Finish Project 1'},
+ {id:'p4',w:'7–8',t:'Agents and MCP',why:'Skip multi-agent systems at first. Build one reliable agent that picks tools, uses them safely, recovers from errors and stops when unsure.',
+  learn:['Agent loops','Tool schemas','MCP','Memory','Retries and timeouts','Error handling','Human approval','LangGraph or a light custom orchestrator'],
+  tasks:['Define tools with clear input and output schemas','Expose tools and data sources to the agent through MCP','Add memory and planning','Add retries, timeouts and error recovery','Add approval gates before risky actions','Decide where a deterministic workflow beats an autonomous agent'],
+  dv:'A blockchain operations agent that fetches wallet or contract data, explains findings, searches docs, and proposes a transaction but never executes without your approval.',w3:'Project 2: On-chain research agent'},
+ {id:'p5',w:'9–10',t:'Evaluation and reliability',why:'The highest-leverage differentiator when moving into AI engineering.',
+  learn:['Golden datasets','Retrieval metrics','Answer grading','LLM-as-judge','Regression tests','Tracing','Monitoring'],
+  tasks:['Create 30–100 test cases covering retrieval, answers, tool selection and agent behaviour','Measure hit rate, citation correctness, factual accuracy, refusals, latency and cost','Run automated regression checks before changing prompts, models or retrieval settings','Trace every retrieval, tool call and model response','Run the suite locally and in CI'],
+  dv:'An eval harness and dashboard that shows quality trends over time and catches regressions when a prompt or model changes.'},
+ {id:'p6',w:'11–12',t:'Deployment and portfolio',why:'Turn the strongest projects into production-style applications.',
+  learn:['Docker','CI/CD','Cloud deployment','Observability','Cost tracking','Security','README and architecture diagram'],
+  tasks:['Deploy frontend, API, database, vector store and background jobs','Add auth, rate limiting, secrets management, logging, tracing and error alerts','Monitor usage, latency, failure rate, token spend and retrieval quality','Set up custom domains for both projects','Write case studies: problem, architecture, trade-offs, eval results, live demo','Record demo videos and draw architecture diagrams'],
+  dv:'Two live portfolio projects with public repos, architecture diagrams, demo videos and measured evaluation results.'}
+];
+const R=['I built a production RAG system with citations and retrieval evaluation.','I built a tool-using agent with MCP, error handling and human approval.','I created an evaluation suite that catches regressions in CI.','I deployed and monitored an AI application, including cost and latency.','I combined my full-stack and blockchain experience into an AI product.'];
+const KEY='ai-roadmap-v1';
+let S={done:{},start:''};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+if(!parse(S.start)){const d=new Date();const add=(8-d.getDay())%7;d.setDate(d.getDate()+add);S.start=ymd(d)}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()];
+const chk=(id,text)=>`<li><label><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span>${esc(text)}</span></label></li>`;
+
+document.getElementById('phs').innerHTML=P.map(p=>`<div class="ph">${esc(p.t)}</div>`).join('');
+document.getElementById('pl').innerHTML=P.map(p=>`<article class="pc" id="${p.id}">
+ <aside><div class="w">Wk ${p.w}</div><div class="bar"><i id="${p.id}-b"></i></div><small id="${p.id}-c"></small><div class="lbl" style="margin-top:14px">Dates</div><small id="${p.id}-d"></small></aside>
+ <div class="body"><div><h3>${esc(p.t)}</h3><p class="why">${esc(p.why)}</p>${p.w3?`<div class="w3" style="margin-top:6px">${esc(p.w3)}</div>`:''}</div>
+ <div><p class="lbl">Learn</p><div class="chips">${p.learn.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+ <div><p class="lbl">Build</p><ul class="ck">${p.tasks.map((t,i)=>chk(p.id+'-'+i,t)).join('')}</ul></div>
+ <div class="dv"><b>Deliverable</b>${esc(p.dv)}</div></div></article>`).join('');
+document.getElementById('ready').innerHTML=R.map((t,i)=>chk('r-'+i,'“'+t+'”')).join('');
+
+const startEl=document.getElementById('start');
+startEl.value=S.start;
+
+function render(){
+ const st=parse(S.start)||new Date();
+ const today=new Date();today.setHours(0,0,0,0);
+ const cur=Math.floor((today-st)/864e5/7);
+ let all=0,dn=0;
+ const prog=P.map(p=>{const n=p.tasks.length;let d=0;p.tasks.forEach((_,i)=>{if(S.done[p.id+'-'+i])d++});all+=n;dn+=d;return d/n});
+ R.forEach((_,i)=>{all++;if(S.done['r-'+i])dn++});
+ P.forEach((p,k)=>{
+  document.getElementById(p.id+'-b').style.width=Math.round(prog[k]*100)+'%';
+  const n=p.tasks.length;document.getElementById(p.id+'-c').textContent=Math.round(prog[k]*n)+' of '+n+' tasks';
+  const a=new Date(st);a.setDate(a.getDate()+k*14);const b=new Date(a);b.setDate(b.getDate()+13);
+  document.getElementById(p.id+'-d').textContent=fmt(a)+' – '+fmt(b);
+ });
+ document.getElementById('wks').innerHTML=Array.from({length:12},(_,w)=>{
+  const k=Math.floor(w/2),d=new Date(st);d.setDate(d.getDate()+w*7);
+  const f=prog[k],h=Math.round(f*100);
+  return `<a class="wk${f>=.5?' done':''}${w===cur?' now':''}" href="#${P[k].id}" aria-label="Week ${w+1}, ${esc(P[k].t)}, ${h}% done"><span class="fill" style="height:${h}%"></span><span class="n">${w+1}</span><span class="d">${fmt(d)}</span></a>`;
+ }).join('');
+ const pc=all?Math.round(dn/all*100):0;
+ document.getElementById('pct').firstChild.nodeValue=pc+'%';
+ document.getElementById('pctl').textContent=dn+' of '+all+' done';
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('input[type=checkbox][data-id]')){if(t.checked)S.done[t.dataset.id]=1;else delete S.done[t.dataset.id];save();render()}
+});
+startEl.addEventListener('change',()=>{if(parse(startEl.value)){S.start=startEl.value;save();render()}});
+document.getElementById('reset').addEventListener('click',()=>{S.done={};document.querySelectorAll('input[data-id]').forEach(c=>c.checked=false);save();render()});
+render();
+}
+</script>
+</body>
+</html>
